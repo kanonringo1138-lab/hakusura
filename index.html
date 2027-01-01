@@ -8,7 +8,7 @@
     <meta name="description" content="自動で戦って、装備を拾って、無限の地下へ。特殊効果つきの指輪、拠点の神殿と図鑑。負けたらレベルと装備はリセット、でもジョブの経験は残る。暇つぶしハクスラブラウザゲーム「ハクスラ！」" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ハクスラ！" />
-    <meta property="og:description" content="自動で戦って、装備を拾って、どこまで深く潜れるか。指輪の特殊効果、神殿の永続強化、図鑑集め。ジョブレベル50でパッシブ永続化、複合上位職も解放される暇つぶしハクスラ。" />
+    <meta property="og:description" content="自動で戦って、装備を拾って、どこまで深く潜れるか。指輪の特殊効果、神殿の永続強化、図鑑集め。ジョブレベル50でパッシブ永続化、複合上位職と3次職（剣聖・星詠み・影の王・聖者）も解放される。指輪の効果ロックで欲しい効果を守れる暇つぶしハクスラ。" />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8ElEQVR4nGNgGGjAyMDAwGCvZvifHM0Hb51nZCRXMwywwBh1bpIM5/SzGBgYGBiMLk7DqhhZvmnXc1QDGBgYGEwNNBgYGBgYtLiUsBrArAaR/3sRIcZElruRwMAbgBIGpy/cYGBgYGD4e/EeVsXnvkHkjXAZgAyY4yeh8P8uzMPvAub4SQymUPasc3YMaQwMDGkJGRD+ghkMc//aMaRBY4nBYBIDw65QBgYGKoQBPCVKO4czyFxaB5fwmrAMReG2gig4+4leEMPTvStRvZCWFMLwd+EhrBoYGBgY3A1F4Gzm+BCGenQDIBKIgPOKJ84LAJcnO52OsRCKAAAAAElFTkSuQmCC" type="image/png" />
     <title>ハクスラ！</title>
@@ -482,6 +482,78 @@ var ms = [
       sprite: N.enemyGoblin,
       spriteHue: 70,
     },
+    swordSaint: {
+      id: "swordSaint",
+      name: "剣聖",
+      kind: "third",
+      requires: ["berserker", "knight"],
+      attackType: "phys",
+      desc: "バーサーカーの背水と騎士の盾撃を合わせ持つ、剣を極めた者。瀕死ほど強く、防御も攻撃に変わる。",
+      traitName: "剣聖の境地",
+      traitDesc:
+        "HPが減るほど攻撃力が最大+80%上がり追撃しやすくなる。さらに防御力の50%が攻撃力に加算される（受けるダメージは増えない）",
+      passiveName: "剣聖の心",
+      passiveDesc:
+        "攻撃が20%上がりHP半分以下でさらに20%上がる。受けるダメージが10%減り、防御が15%上がる",
+      baseStats: B(78, 18, 6, 9, 11, 8),
+      growth: B(11.5, 3.4, 0.7, 2, 0.3, 0.25),
+      sprite: N.enemySwordsman,
+      spriteHue: 40,
+    },
+    starReader: {
+      id: "starReader",
+      name: "星詠み",
+      kind: "third",
+      requires: ["archmage", "summoner"],
+      attackType: "magic",
+      desc: "大魔道士の二重詠唱とサモナーの使い魔を合わせ、星を詠んで魔法を重ねる者。",
+      traitName: "星詠みの術",
+      traitDesc:
+        "45%の確率で魔法がもう1回発動し、使い魔が毎ターン追撃して敵の攻撃を25%の確率で身代わりする",
+      passiveName: "星の加護",
+      passiveDesc:
+        "魔法ダメージが30%上がり会心ダメージも30%上がる。魔力が15%上がり、受けるダメージが10%減る",
+      baseStats: B(58, 9, 21, 5, 11, 8),
+      growth: B(7.8, 1, 3.8, 1.1, 0.34, 0.22),
+      sprite: N.enemyElder,
+      spriteHue: 260,
+    },
+    shadowKing: {
+      id: "shadowKing",
+      name: "影の王",
+      kind: "third",
+      requires: ["assassin", "treasure"],
+      attackType: "phys",
+      desc: "アサシンの連撃とトレジャーハンターの宝探しを合わせ持つ、影から現れて宝を全部持っていく王。",
+      traitName: "影の支配",
+      traitDesc:
+        "50%で追撃し、会心で毒・出血（継続ダメージ）を与える。ドロップ率・レア率・装備の質も上がり、回避率も高い",
+      passiveName: "影の王の宝庫",
+      passiveDesc:
+        "会心率が15%上がり会心ダメージが40%上がる。ドロップ率が大きく上がり、落ちる装備が強くなる",
+      baseStats: B(62, 16, 8, 5, 18, 18),
+      growth: B(8.8, 2.8, 1, 1.2, 0.55, 0.55),
+      sprite: N.enemyRobber,
+      spriteHue: 280,
+    },
+    saint: {
+      id: "saint",
+      name: "聖者",
+      kind: "third",
+      requires: ["exorcist", "bishop"],
+      attackType: "magic",
+      desc: "エクソシストの弱体化と司教のバリア変換を合わせ持つ、回復しながら敵を弱らせる聖なる者。",
+      traitName: "聖者の奇跡",
+      traitDesc:
+        "光魔法で攻撃するたび敵が弱体化する（攻撃・防御低下、最大5重）。毎ターンHPが回復し、余った回復はバリアになる",
+      passiveName: "聖者の泉",
+      passiveDesc:
+        "魔法ダメージが15%上がりボスへのダメージが15%上がる。戦闘後にHPが12%回復し、回復薬の効果が50%上がる",
+      baseStats: B(68, 10, 19, 7, 11, 7),
+      growth: B(9.2, 1.2, 3.4, 1.4, 0.3, 0.2),
+      sprite: N.enemyKnight2,
+      spriteHue: 90,
+    },
   },
   hs = ["warrior", "mage", "thief", "priest"],
   r0 = {
@@ -491,6 +563,7 @@ var ms = [
     priest: ["exorcist", "bishop"],
   },
   c0 = ["magicKnight", "paladin", "sage", "monk", "arcaneThief", "pilgrim"],
+  thirdJobs = ["swordSaint", "starReader", "shadowKing", "saint"],
   sl = Object.values(St),
   wi = 50;
 function o0(t) {
@@ -593,6 +666,31 @@ function vs(t) {
         break;
       case "pilgrim":
         ((e.regenPct += 3), (e.dropBonus += 8));
+        break;
+      case "swordSaint":
+        ((e.atkMult *= 1.2),
+          (e.lowHpAtkMult *= 1.2),
+          (e.dmgTakenMult *= 0.9),
+          (e.defMult *= 1.15));
+        break;
+      case "starReader":
+        ((e.magicMult *= 1.3),
+          (e.critDmgMult *= 1.3),
+          (e.magMult *= 1.15),
+          (e.dmgTakenMult *= 0.9));
+        break;
+      case "shadowKing":
+        ((e.critBonus += 15),
+          (e.critDmgMult *= 1.4),
+          (e.dropBonus += 22),
+          (e.rarityBonus += 10),
+          (e.dropQualityMult *= 1.18));
+        break;
+      case "saint":
+        ((e.magicMult *= 1.15),
+          (e.bossDmgMult *= 1.15),
+          (e.regenPct += 12),
+          (e.potionMult *= 1.5));
         break;
     }
   return e;
@@ -844,6 +942,15 @@ var SHRINE_UPGRADES = [
   { id: "potion", name: "薬師の加護", icon: N.potionGreen, desc: "出発時の回復薬が増える", per: 1, unit: "個", max: 5, base: 40 },
 ];
 function ensureMeta(t) {
+  t.settings = {
+    autoEquip: !0,
+    autoPotion: !0,
+    speed: 1,
+    ringLockEffect: null,
+    ...(t.settings || {}),
+  };
+  if (!RING_EFFECTS[t.settings.ringLockEffect])
+    t.settings.ringLockEffect = null;
   if (!t.shrine || typeof t.shrine !== "object") t.shrine = {};
   if (typeof t.shrine.points !== "number") t.shrine.points = 0;
   if (typeof t.shrine.totalPoints !== "number") t.shrine.totalPoints = 0;
@@ -1101,6 +1208,7 @@ function na(t, e) {
     g = a.baseStats.spd + a.growth.spd * l + i.spd,
     m = a.baseStats.crit + a.growth.crit * l + i.crit + n.critBonus;
   if (a.id === "knight") r += c * 0.35;
+  if (a.id === "swordSaint") r += c * 0.5;
   if (a.id === "paladin") r += u * 0.5;
   if (a.id === "monk") r += Math.pow(e.level, 1.25) * 1.2;
   if (a.id === "sage") {
@@ -1141,6 +1249,7 @@ function zo(t, e, a) {
   if (t.jobId === "arcaneThief") l += 12;
   if (t.jobId === "thief" || t.jobId === "assassin" || t.jobId === "treasure")
     l += 5;
+  if (t.jobId === "shadowKing") l += 9;
   let ringEff = e.equipment.ring && e.equipment.ring.effect;
   if (ringEff && ringEff.id === "musou") l += 10;
   return Math.min(65, Math.round(l));
@@ -1269,7 +1378,7 @@ function Ss({
   let u =
       a == null
         ? null
-        : l === "berserker"
+        : (l === "berserker" || l === "swordSaint")
           ? ds[a >= 2 ? 7 : 6]
           : n === "magic"
             ? ds[a >= 2 ? 5 : 4]
@@ -1505,7 +1614,7 @@ function gb({ onCreated: t }) {
         jobId: s,
         jobExp: Do(),
         records: { bestFloor: 0, totalWins: 0, deaths: 0, runs: 0 },
-        settings: { autoEquip: !0, autoPotion: !0, speed: 1 },
+        settings: { autoEquip: !0, autoPotion: !0, speed: 1, ringLockEffect: null },
         run: null,
       };
       ensureMeta(f);
@@ -1631,7 +1740,7 @@ function gb({ onCreated: t }) {
         o.jsx("p", {
           className: "mt-2 text-xs text-[var(--dim)]",
           children:
-            "ジョブレベル50で純粋上位職に転職でき、パッシブが永続になるよ。2つの初期職を50まで育てると複合上位職も解放される。職業は拠点でいつでも変えられる。",
+            "ジョブレベル50で純粋上位職に転職でき、パッシブが永続になるよ。2つの初期職を50まで育てると複合上位職、同じ初期職の純粋上位職を2つ極めると3次職（剣聖・星詠み・影の王・聖者）も解放される。職業は拠点でいつでも変えられる。",
         }),
         o.jsx("button", {
           type: "button",
@@ -1752,8 +1861,14 @@ function yb({ initialSave: t, isOwner: e }) {
         Y = I.equipment[A.slot],
         Nt = !(f.noWeaponArmor && A.slot !== "ring"),
         ie = Nt && qa(A, f) > (Y ? qa(Y, f) : 0),
+        lockEff = c.save.settings.ringLockEffect,
+        lockBlocked =
+          ie &&
+          A.slot === "ring" &&
+          lockEff &&
+          !(A.effect && A.effect.id === lockEff),
         Jt = !1;
-      if (ie && c.save.settings.autoEquip) {
+      if (ie && !lockBlocked && c.save.settings.autoEquip) {
         if (((I.equipment[A.slot] = A), Y)) I.bag = [Y, ...I.bag];
         Jt = !0;
       } else I.bag = [A, ...I.bag];
@@ -1768,7 +1883,7 @@ function yb({ initialSave: t, isOwner: e }) {
           I.bag.splice(et, 1));
       }
       (v(
-        `${A.name}（${ys[A.rarity]}）${A.effect ? effectText(A) : ""}を拾った${Jt ? "。自動で装備した！" : !Nt ? "。モンクは装備できないので鞄へ。" : ie ? "。今より強いかも（装備タブで付け替え）" : "。"}`,
+        `${A.name}（${ys[A.rarity]}）${A.effect ? effectText(A) : ""}を拾った${Jt ? "。自動で装備した！" : !Nt ? "。モンクは装備できないので鞄へ。" : lockBlocked ? "。指輪ロック中のため鞄へ入れた（装備タブで付け替えできる）" : ie ? "。今より強いかも（装備タブで付け替え）" : "。"}`,
         "drop",
       ),
         y({
@@ -1849,7 +1964,7 @@ function yb({ initialSave: t, isOwner: e }) {
             45 +
               b.dropBonus +
               shrineLv(c.save, "drop") * 2 +
-              (c.save.jobId === "treasure" ? 15 : 0),
+              ((c.save.jobId === "treasure" || c.save.jobId === "shadowKing") ? 15 : 0),
           );
       if (Math.random() * 100 < Nt) E(M.floor, M.boss);
       let ie = M.boss ? 100 : 18;
@@ -1942,7 +2057,7 @@ function yb({ initialSave: t, isOwner: e }) {
               ? (Y.atk + Y.mag) * 0.72
               : Y.atk;
         if (H !== "magic" && A.hp < Y.hp * 0.5) _t *= b.lowHpAtkMult;
-        if (c.save.jobId === "berserker")
+        if (c.save.jobId === "berserker" || c.save.jobId === "swordSaint")
           _t *= 1 + (1 - Math.max(0, A.hp) / Y.hp) * 0.8;
         let ringEff = A.equipment.ring && A.equipment.ring.effect;
         if (ringEff && ringEff.id === "backwater")
@@ -1959,7 +2074,7 @@ function yb({ initialSave: t, isOwner: e }) {
           D0 = Math.max(0.15, 100 / (100 + z0 * A0)),
           we = _t * et * Ni * (0.9 + Math.random() * 0.2) * D0;
         if (Nt.boss) we *= b.bossDmgMult;
-        if (c.save.jobId === "exorcist" && H === "magic") we *= 1.2;
+        if ((c.save.jobId === "exorcist" || c.save.jobId === "saint") && H === "magic") we *= 1.2;
         if (rl) we *= 1.6 * b.critDmgMult;
         if (
           ((we = Math.max(1, Math.round(we))),
@@ -1969,9 +2084,9 @@ function yb({ initialSave: t, isOwner: e }) {
         )
           v(`${at} ${Nt.name}に${J(we)}ダメージ`, "battle");
         else if (rl) v(`会心の一撃！ ${Nt.name}に${J(we)}ダメージ`, "battle");
-        if (c.save.jobId === "exorcist" && c.debuffStacks < 5)
+        if ((c.save.jobId === "exorcist" || c.save.jobId === "saint") && c.debuffStacks < 5)
           c.debuffStacks += 1;
-        if (c.save.jobId === "assassin" && rl && c.dotStacks < 5)
+        if ((c.save.jobId === "assassin" || c.save.jobId === "shadowKing") && rl && c.dotStacks < 5)
           ((c.dotStacks += 1),
             v(`毒・出血を与えた！（${c.dotStacks}重）`, "battle"));
         if (Nt.hp <= 0) return (O(Nt), !0);
@@ -1981,9 +2096,9 @@ function yb({ initialSave: t, isOwner: e }) {
         if (c.save.settings.autoPotion && A.hp < Y.hp * 0.35) q(!0);
         if (
           ((A.mp = Math.min(ie, (A.mp ?? ie) + Math.round(ie * 0.08))),
-          c.save.jobId === "bishop")
+          (c.save.jobId === "bishop" || c.save.jobId === "saint"))
         ) {
-          let at = Math.round(Y.hp * 0.04),
+          let at = Math.round(Y.hp * (c.save.jobId === "saint" ? 0.05 : 0.04)),
             _t = Math.max(0, A.hp + at - Y.hp);
           if (((A.hp = Math.min(Y.hp, A.hp + at)), _t > 0))
             c.barrier = Math.min(Math.round(Y.hp * 0.3), c.barrier + _t);
@@ -2029,15 +2144,27 @@ function yb({ initialSave: t, isOwner: e }) {
         }
         let H = Jt(1, f.attackType);
         if (!H && c.save.jobId === "sage") c.sageHealNext = !0;
-        if (!H && c.save.jobId === "archmage" && Math.random() < 0.35)
-          H = Jt(0.85, "magic", "二重詠唱！");
-        if (!H && c.save.jobId === "assassin" && Math.random() < 0.4)
+        if (
+          !H &&
+          ((c.save.jobId === "archmage" && Math.random() < 0.35) ||
+            (c.save.jobId === "starReader" && Math.random() < 0.45))
+        )
+          H = Jt(
+            0.85,
+            "magic",
+            c.save.jobId === "starReader" ? "星詠みの二重詠唱！" : "二重詠唱！",
+          );
+        if (
+          !H &&
+          ((c.save.jobId === "assassin" && Math.random() < 0.4) ||
+            (c.save.jobId === "shadowKing" && Math.random() < 0.5))
+        )
           H = Jt(0.6, "phys", "連撃！");
-        if (!H && c.save.jobId === "berserker") {
+        if (!H && (c.save.jobId === "berserker" || c.save.jobId === "swordSaint")) {
           let at = (1 - Math.max(0, A.hp) / Y.hp) * 0.55;
           if (Math.random() < at) H = Jt(0.7, "phys", "狂乱の追撃！");
         }
-        if (!H && c.save.jobId === "summoner")
+        if (!H && (c.save.jobId === "summoner" || c.save.jobId === "starReader"))
           H = Jt(0.45, "magic", "使い魔の攻撃！");
         if (!H) {
           let ringEff = A.equipment.ring && A.equipment.ring.effect;
@@ -2074,7 +2201,7 @@ function yb({ initialSave: t, isOwner: e }) {
           ((c.turn = "player"), n());
           return;
         }
-        if (c.save.jobId === "summoner" && Math.random() < 0.25) {
+        if ((c.save.jobId === "summoner" || c.save.jobId === "starReader") && Math.random() < 0.25) {
           ((c.anim = {
             player: "",
             enemy: "anim-lunge-left",
@@ -2187,6 +2314,8 @@ function yb({ initialSave: t, isOwner: e }) {
       if (!T) return;
       if (f.noWeaponArmor && M.slot !== "ring") return;
       let I = T.equipment[M.slot];
+      if (M.slot === "ring" && M.effect && c.save.settings.ringLockEffect)
+        c.save.settings.ringLockEffect = M.effect.id;
       ((T.equipment[M.slot] = M),
         (T.bag = [...(I ? [I] : []), ...T.bag.filter((Y) => Y.id !== M.id)]));
       let A = na(c.save, T);
@@ -2199,6 +2328,22 @@ function yb({ initialSave: t, isOwner: e }) {
       let T = c.save.run;
       if (!T) return;
       ((T.bag = T.bag.filter((I) => I.id !== M.id)), h(), n());
+    },
+    toggleRingLock = (M) => {
+      let T = c.save.run;
+      if (M === "unlock") {
+        c.save.settings.ringLockEffect = null;
+        v("指輪の効果ロックを解除した。", "system");
+      } else {
+        let ring = T && T.equipment.ring;
+        if (!ring || !ring.effect) return;
+        c.save.settings.ringLockEffect = ring.effect.id;
+        v(
+          `指輪の効果【${RING_EFFECTS[ring.effect.id].name}】をロックした。同じ効果の指輪だけ自動で交換するよ。`,
+          "system",
+        );
+      }
+      (h(), n());
     },
     buyShrine = (M) => {
       if (c.save.run) return;
@@ -2330,7 +2475,13 @@ function yb({ initialSave: t, isOwner: e }) {
               },
             }),
           l === "equip" &&
-            o.jsx(xb, { g: c, stats: S, onEquip: E0, onDiscard: N0 }),
+            o.jsx(xb, {
+              g: c,
+              stats: S,
+              onEquip: E0,
+              onDiscard: N0,
+              onToggleRingLock: toggleRingLock,
+            }),
           l === "jobs" && o.jsx(Sb, { g: c, onChangeJob: w0, mastered: O0 }),
           l === "base" && o.jsx(Tb, { g: c, onBuy: buyShrine }),
           l === "records" &&
@@ -2501,7 +2652,7 @@ function bb({
                         ),
                     ],
                   }),
-                  u.jobId === "summoner" &&
+                  (u.jobId === "summoner" || u.jobId === "starReader") &&
                     s &&
                     o.jsxs("div", {
                       className:
@@ -2921,7 +3072,7 @@ function bb({
     ],
   });
 }
-function xb({ g: t, stats: e, onEquip: a, onDiscard: n }) {
+function xb({ g: t, stats: e, onEquip: a, onDiscard: n, onToggleRingLock: lockToggle }) {
   let l = t.save,
     i = l.run,
     u = St[l.jobId],
@@ -2948,8 +3099,14 @@ function xb({ g: t, stats: e, onEquip: a, onDiscard: n }) {
       ],
     });
   let d = [...i.bag].sort((c, g) =>
-    s ? qa(g, u) - qa(c, u) : g.floor - c.floor,
-  );
+      s ? qa(g, u) - qa(c, u) : g.floor - c.floor,
+    ),
+    ring = i.equipment.ring,
+    lockEff = l.settings.ringLockEffect,
+    lockName =
+      lockEff && RING_EFFECTS[lockEff] ? RING_EFFECTS[lockEff].name : null,
+    curEff = ring && ring.effect ? ring.effect.id : null,
+    lockedSame = Boolean(lockEff && curEff === lockEff);
   return o.jsxs("div", {
     className: "mt-3 space-y-4",
     children: [
@@ -3010,6 +3167,59 @@ function xb({ g: t, stats: e, onEquip: a, onDiscard: n }) {
                   .join(" / "),
               ],
             }),
+        ],
+      }),
+      o.jsxs("div", {
+        className:
+          "rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-[var(--border)]",
+        children: [
+          o.jsxs("p", {
+            className: "text-sm font-bold text-[var(--text)]",
+            children: [
+              lockName ? "\uD83D\uDD12 " : "\uD83D\uDD13 ",
+              "指輪の効果ロック",
+              lockName &&
+                o.jsxs("span", {
+                  className:
+                    "ml-2 rounded-full bg-[var(--accent)] px-2 py-0.5 text-[11px] font-bold text-[var(--on-accent)]",
+                  children: ["【", lockName, "】ロック中"],
+                }),
+            ],
+          }),
+          o.jsx("p", {
+            className: "mt-1 text-xs leading-relaxed text-[var(--dim)]",
+            children: lockName
+              ? `【${lockName}】と同じ効果の指輪だけ、強いときに自動で交換するよ。違う効果の指輪は鞄に入る。手動の付け替えはいつでもできて、倒れて装備がリセットされてもロックした効果は覚えているよ。`
+              : curEff
+                ? `オンにすると、いまの【${RING_EFFECTS[curEff].name}】と同じ効果の指輪だけ自動で交換するようになるよ。欲しい効果が勝手に外れなくなる。`
+                : "効果のある指輪を装備すると、その効果をロックできるよ。ロック中は同じ効果の指輪だけ自動で交換する。",
+          }),
+          o.jsxs("div", {
+            className: "mt-2 flex flex-wrap gap-2",
+            children: [
+              curEff &&
+                !lockedSame &&
+                o.jsx("button", {
+                  type: "button",
+                  onClick: () => lockToggle("lock"),
+                  "aria-label": "指輪の効果をロックする",
+                  className:
+                    "rounded-full bg-[var(--accent)] px-3 py-1.5 text-sm font-bold text-[var(--on-accent)]",
+                  children: lockName
+                    ? "この効果にロックし直す"
+                    : "この効果をロック",
+                }),
+              lockName &&
+                o.jsx("button", {
+                  type: "button",
+                  onClick: () => lockToggle("unlock"),
+                  "aria-label": "指輪の効果ロックを解除する",
+                  className:
+                    "rounded-full bg-[var(--surface2)] px-3 py-1.5 text-sm font-bold text-[var(--dim)] ring-1 ring-[var(--border)]",
+                  children: "ロック解除",
+                }),
+            ],
+          }),
         ],
       }),
       o.jsxs("section", {
@@ -3097,7 +3307,12 @@ function xb({ g: t, stats: e, onEquip: a, onDiscard: n }) {
 function Sb({ g: t, onChangeJob: e, mastered: a }) {
   let n = t.save,
     l = Boolean(n.run),
-    i = { base: "初期職", pure: "純粋上位職", composite: "複合上位職" },
+    i = {
+      base: "初期職",
+      pure: "純粋上位職",
+      composite: "複合上位職",
+      third: "3次職",
+    },
     u = (s) => {
       let r = St[s],
         d = He(n.jobExp[s] ?? 0),
@@ -3154,7 +3369,7 @@ function Sb({ g: t, onChangeJob: e, mastered: a }) {
                           }),
                       ],
                     }),
-                    r.kind === "composite" &&
+                    (r.kind === "composite" || r.kind === "third") &&
                       o.jsx("p", {
                         className: "text-xs font-bold text-sky-500",
                         children: r.requires
@@ -3311,7 +3526,7 @@ function Sb({ g: t, onChangeJob: e, mastered: a }) {
             ? "転職は拠点に戻ってからできるよ。ジョブ経験値は倒れても消えない。"
             : "転職したい職業を選んでね。ジョブレベル50でパッシブが永続になる。",
           o.jsx("br", {}),
-          "初期職を1つ極めると「純粋上位職」、2つ極めると「複合上位職」が解放されるよ。",
+          "初期職を1つ極めると「純粋上位職」、2つの初期職を極めると「複合上位職」、同じ初期職の純粋上位職を2つ極めると「3次職」が解放されるよ。",
         ],
       }),
       o.jsxs("section", {
@@ -3371,6 +3586,20 @@ function Sb({ g: t, onChangeJob: e, mastered: a }) {
           o.jsx("div", { className: "space-y-2", children: c0.map(u) }),
         ],
       }),
+      o.jsxs("section", {
+        children: [
+          o.jsx("h2", {
+            className: "font-pixel text-lg text-[var(--text)]",
+            children: "3次職",
+          }),
+          o.jsx("p", {
+            className: "mb-2 text-xs text-[var(--dim)]",
+            children:
+              "同じ初期職の純粋上位職2つをLv50で解放。2つの特性を合わせ持つ最終ルート。剣聖・星詠み・影の王・聖者。",
+          }),
+          o.jsx("div", { className: "space-y-2", children: thirdJobs.map(u) }),
+        ],
+      }),
       o.jsxs("p", {
         className: "text-xs text-[var(--dim)]",
         children: [
@@ -3393,7 +3622,12 @@ function Tb({ g: t, onBuy: e }) {
   let l = ensureMeta(t.save),
     cs = codexStats(l),
     inRun = Boolean(l.run),
-    kindLabel = { base: "初期職", pure: "純粋上位職", composite: "複合上位職" };
+    kindLabel = {
+      base: "初期職",
+      pure: "純粋上位職",
+      composite: "複合上位職",
+      third: "3次職",
+    };
   let cell = (children, key) =>
     o.jsx(
       "div",
@@ -4000,7 +4234,7 @@ function Mb({ g: t, saveState: e, onChanged: a, onReset: n }) {
               }),
               o.jsx("li", {
                 children:
-                  "ジョブレベル50でパッシブ永続化＋純粋上位職解放。2つの初期職を極めると複合上位職（魔法剣士・聖騎士・賢者・モンク・魔導盗賊・巡礼者）が解放される。",
+                  "ジョブレベル50でパッシブ永続化＋純粋上位職解放。2つの初期職を極めると複合上位職（魔法剣士・聖騎士・賢者・モンク・魔導盗賊・巡礼者）、同じ初期職の純粋上位職2つを極めると3次職（剣聖・星詠み・影の王・聖者）が解放される。3次職は2つの特性を合わせ持つ。",
               }),
               o.jsx("li", {
                 children:
@@ -4017,6 +4251,10 @@ function Mb({ g: t, saveState: e, onChanged: a, onReset: n }) {
               o.jsx("li", {
                 children:
                   "指輪にはたまに特殊効果が宿る。防御変換・MP変換・回避変換・HP変換・背水効果のほか、エピック以上には闘気の指環、レジェンドには無双の指環が出ることがある。",
+              }),
+              o.jsx("li", {
+                children:
+                  "装備タブで指輪の効果をロックすると、同じ効果の指輪だけ自動で交換するようになる。違う効果の指輪は鞄に入るので、欲しい効果が勝手に外れない。ロックした効果は倒れても覚えているよ。",
               }),
               o.jsx("li", {
                 children:
